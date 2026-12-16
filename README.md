@@ -15,3 +15,9 @@ Public overview, implementation branch and source credits: https://combustrrr.gi
 ## Implementation status
 
 The default branch is a landing page. Review the **unmerged [implementation PR #1](https://github.com/combustrrr/GenreBasedFileOrganiser/pull/1)** before running the prototype. The MIT notice exists on that implementation branch; external pretrained weights and dependencies retain their own terms. No executable release or packaging/performance benchmark has been verified.
+
+## Public project overview and QR card
+
+Read the [public project overview](https://combustrrr.github.io/project-overviews/genre-organizer/) or use the
+[QR card and downloadable summary](docs/portfolio/README.md). Source-code
+visibility, application licences and third-party rights remain unchanged.
