@@ -40,7 +40,7 @@ class GenreBasedFileOrganizer:
             if progress_callback:
                 progress_callback(msg)
     
-    def scan_directory(self, directory_path, progress_callback=None):
+    def scan_directory(self, directory_path, progress_callback=None, exclude_dir=None):
         """Scan directory for supported files.
         
         Args:
@@ -60,8 +60,11 @@ class GenreBasedFileOrganizer:
         if progress_callback:
             progress_callback(msg)
         
+        excluded = Path(exclude_dir).resolve() if exclude_dir is not None else None
         files_found = []
         for file_path in directory_path.rglob('*'):
+            if file_path.is_symlink() or (excluded is not None and file_path.resolve().is_relative_to(excluded)):
+                continue
             if file_path.is_file() and self.text_extractor.is_supported(str(file_path)):
                 files_found.append(str(file_path))
         
@@ -170,14 +173,18 @@ class GenreBasedFileOrganizer:
             dict: Dictionary mapping cluster IDs to file lists
         """
         # Setup paths
-        source_path = Path(source_dir)
+        source_path = Path(source_dir).resolve()
+        if not source_path.is_dir():
+            raise ValueError("Source must be an existing directory")
         if output_dir is None:
             output_dir = source_path / "Sorted"
-        output_path = Path(output_dir)
+        output_path = Path(output_dir).resolve()
+        if source_path == output_path or source_path.is_relative_to(output_path):
+            raise ValueError("Output cannot be the source or an ancestor of it")
         output_path.mkdir(exist_ok=True, parents=True)
         
         # Scan and extract
-        self.file_paths = self.scan_directory(source_dir, progress_callback)
+        self.file_paths = self.scan_directory(source_dir, progress_callback, exclude_dir=output_path)
         
         if not self.file_paths:
             msg = "No supported files found!"
@@ -287,6 +294,8 @@ class GenreBasedFileOrganizer:
         
         results = []
         for dist, idx in zip(distances, indices):
+            if idx < 0 or idx >= len(self.file_paths):
+                continue
             results.append((self.file_paths[idx], float(dist)))
         
         print("\nSimilar files:")
