@@ -1,4 +1,4 @@
-# Portfolio and security review ? 16 December 2026
+# Portfolio and security review - 16 December 2026
 
 Scope: default-branch implementation, reachable repository histories, authorship and source notices. Provider/private-key pattern scans found no matches in 63 historical blobs. Pattern scanning is limited; it is not a guarantee that every possible secret is absent. No shared provider credential or paid API is needed.
 
